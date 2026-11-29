@@ -1,10 +1,10 @@
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/xml-sitemap-validator.svg" width="1200" alt="xml-sitemap-validator: Check a sitemap or sitemap index against the sitemaps.org protocol and search engine limits. Flags bad URLs, lastmod dates and cross-host entries." /></a>
 
 # xml-sitemap-validator
 
 An **XML sitemap validator** CLI: point it at a sitemap (or just your site) and it checks the XML against the sitemaps.org protocol and the limits search engines enforce, follows a sitemap index into every child, gunzips `.gz` files, and tells you which `<loc>`, `<lastmod>`, `<changefreq>` or `<priority>` entries will be ignored. Non-zero exit code for CI.
 
-Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=xml-sitemap-validator).
+Prefer a browser? The same check runs at [crawlcove.com/tools/xml-sitemap-checker](https://crawlcove.com/tools/xml-sitemap-checker?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator).
 
 <img src="docs/demo.svg" width="980" alt="Terminal recording: validating the SEO test site sitemap finds 53 URLs and one that returns 404">
 
@@ -93,7 +93,7 @@ Exit codes: `0` clean (or only warnings with the default `--fail-on error`), `1`
 
 ## Works with CrawlCove
 
-This validates the sitemap file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=xml-sitemap-validator), the desktop SEO crawler, compares the sitemap with a crawl of the whole site: pages in the sitemap that are noindex or broken, and pages on the site that the sitemap forgot.
+This validates the sitemap file. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=xml-sitemap-validator), the desktop SEO crawler, compares the sitemap with a crawl of the whole site: pages in the sitemap that are noindex or broken, and pages on the site that the sitemap forgot.
 
 ## Related tools
 
