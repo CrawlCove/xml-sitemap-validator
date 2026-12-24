@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-24)
+
+- No longer stops with `ERR_ASSERTION` when a host answers the sitemap or
+  robots.txt with a large redirect and then closes the connection.
+
 ## 1.0.1 — 2026-10-06
 
 - Fixed: a sitemap that starts with an `<?xml-stylesheet ...?>` processing

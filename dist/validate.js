@@ -4,6 +4,7 @@
  */
 import { gunzipSync } from 'node:zlib';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
+import { fetchFollowing } from './follow.js';
 export const DEFAULT_OPTIONS = {
     maxUrls: 50_000,
     maxBytes: 50 * 1024 * 1024,
@@ -44,9 +45,9 @@ export async function fetchSitemapText(url, opts) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
     try {
-        const res = await doFetch(url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal, redirect: 'follow' });
+        const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal });
         const body = Buffer.from(await res.arrayBuffer());
-        return { status: res.status, finalUrl: res.url || url, body, contentType: res.headers.get('content-type'), fetchError: null };
+        return { status: res.status, finalUrl, body, contentType: res.headers.get('content-type'), fetchError: null };
     }
     catch (err) {
         const name = err instanceof Error ? err.name : String(err);
