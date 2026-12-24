@@ -4,6 +4,7 @@
  */
 import { gunzipSync } from 'node:zlib'
 import { XMLParser, XMLValidator } from 'fast-xml-parser'
+import { fetchFollowing } from './follow.js'
 
 export type Severity = 'error' | 'warning'
 
@@ -124,9 +125,9 @@ export async function fetchSitemapText(url: string, opts: ValidateOptions): Prom
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
   try {
-    const res = await doFetch(url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal, redirect: 'follow' })
+    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
     const body = Buffer.from(await res.arrayBuffer())
-    return { status: res.status, finalUrl: res.url || url, body, contentType: res.headers.get('content-type'), fetchError: null }
+    return { status: res.status, finalUrl, body, contentType: res.headers.get('content-type'), fetchError: null }
   } catch (err) {
     const name = err instanceof Error ? err.name : String(err)
     return { status: null, finalUrl: null, body: null, contentType: null, fetchError: name === 'AbortError' ? 'TIMEOUT' : (err as Error).message || name }

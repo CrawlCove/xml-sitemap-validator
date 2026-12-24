@@ -1,6 +1,7 @@
+import { closingHost, settle } from './closingHost.js'
 import { gzipSync } from 'node:zlib'
 import { afterEach, describe, expect, it } from 'vitest'
-import { allFindings, DEFAULT_OPTIONS, discoverSitemaps, totalUrls, validateSitemap, validateXml } from '../src/validate.js'
+import { allFindings, DEFAULT_OPTIONS, discoverSitemaps, fetchSitemapText, totalUrls, validateSitemap, validateXml } from '../src/validate.js'
 import { FixtureServer } from './fixtureServer.js'
 
 const NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
@@ -136,5 +137,20 @@ describe('discoverSitemaps', () => {
     server = new FixtureServer({})
     const base2 = await server.listen()
     expect(await discoverSitemaps(base2, OPTS)).toEqual([`${base2}/sitemap.xml`])
+  })
+})
+
+describe('a host that closes the connection after a large redirect', () => {
+  it('reads the sitemap it redirects to', async () => {
+    const host = await closingHost()
+    try {
+      for (let i = 0; i < 3; i++) {
+        const got = await fetchSitemapText(host.base + '/sitemap.xml', DEFAULT_OPTIONS)
+        expect([got.status, got.finalUrl]).toEqual([200, host.base + '/real/sitemap.xml'])
+      }
+      await settle()
+    } finally {
+      host.stop()
+    }
   })
 })
