@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (2026-12-25)
+
+- Reads text sitemaps (one URL per line), which Google accepts. They were
+  reported as `not-xml`.
+- Reads tags with a prefix, such as the `<ns0:urlset>` Python's ElementTree
+  writes. They were reported as `wrong-root`.
+
 ## 1.0.2 (2026-12-24)
 
 - No longer stops with `ERR_ASSERTION` when a host answers the sitemap or

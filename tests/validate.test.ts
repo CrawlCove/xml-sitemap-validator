@@ -61,6 +61,23 @@ describe('validateXml (pure)', () => {
     expect(r.findings).toEqual([])
     expect(r.urlCount).toBe(1)
   })
+  it('reads a text sitemap: one URL per line', () => {
+    const r = validateXml('https://a.test/sitemap.txt', '\uFEFFhttps://a.test/?x=1&y=2\r\nhttps://a.test/b\r\n\r\nhttps://a.test/b\r\n', OPTS)
+    expect(r.kind).toBe('urlset')
+    expect(r.urlCount).toBe(3)
+    expect(r.entries[0].loc).toBe('https://a.test/?x=1&y=2')
+    expect(codes(r)).toEqual(['duplicate-loc'])
+    expect(codes(validateXml('https://a.test/sitemap.txt', 'https://a.test/\nsee also\n', OPTS))).toEqual(['not-xml'])
+  })
+
+  it('reads prefixed tags only when the prefix is the sitemap namespace', () => {
+    const xml = (ns: string) => `<?xml version="1.0"?><ns0:urlset xmlns:ns0="${ns}"><ns0:url><ns0:loc>https://a.test/</ns0:loc><ns0:lastmod>soon</ns0:lastmod></ns0:url></ns0:urlset>`
+    const r = validateXml('https://a.test/sitemap.xml', xml(NS), OPTS)
+    expect(r.urlCount).toBe(1)
+    expect(codes(r)).toEqual(['invalid-lastmod'])
+    expect(codes(validateXml('https://a.test/sitemap.xml', xml('https://a.test/other'), OPTS))).toEqual(['wrong-root'])
+  })
+
   it('enforces the count and size limits (overridden small for the test)', () => {
     const urls = Array.from({ length: 6 }, (_, i) => `<url><loc>https://a.test/${i}</loc></url>`).join('')
     const r = validateXml('https://a.test/s.xml', `<urlset xmlns="${NS}">${urls}</urlset>`, { ...OPTS, maxUrls: 5, maxBytes: 100 })

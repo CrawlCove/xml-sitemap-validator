@@ -81,10 +81,29 @@ function textOf(v) {
         return String(v['#text']);
     return String(v);
 }
+/**
+ * Two valid forms the checks below would not recognise, turned into the one they do:
+ * a text sitemap (one URL per line, which Google accepts), and tags with a prefix
+ * (<ns0:urlset>, what Python's ElementTree writes) that stands for the sitemap namespace.
+ */
+function plainXml(text) {
+    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/).map((l) => l.trim()).filter((l) => l !== '');
+    if (lines.length > 0 && lines.every((l) => /^https?:\/\/[^\s<>]+$/i.test(l))) {
+        const urls = lines.map((l) => `<url><loc>${l.replace(/&/g, '&amp;')}</loc></url>`);
+        return `<urlset xmlns="${SITEMAP_NS}">\n${urls.join('\n')}\n</urlset>`;
+    }
+    const prefix = /<([\w.-]+):(?:urlset|sitemapindex)\b[^>]*>/.exec(text);
+    if (prefix && new RegExp(`\\sxmlns:${prefix[1].replace(/[.-]/g, '\\$&')}\\s*=\\s*["']${SITEMAP_NS.replace(/\./g, '\\.')}["']`).test(prefix[0])) {
+        const p = prefix[1].replace(/[.-]/g, '\\$&');
+        return text.replace(new RegExp(`(</?)${p}:`, 'g'), '$1').replace(new RegExp(`\\sxmlns:${p}(\\s*=)`), ' xmlns$1');
+    }
+    return text;
+}
 /** Validate sitemap XML text that has already been fetched. Pure. */
-export function validateXml(url, text, opts = DEFAULT_OPTIONS) {
+export function validateXml(url, sent, opts = DEFAULT_OPTIONS) {
     const findings = [];
-    const bytes = Buffer.byteLength(text, 'utf8');
+    const text = plainXml(sent);
+    const bytes = Buffer.byteLength(sent, 'utf8');
     const base = { url, urlCount: 0, bytes, entries: [], findings };
     if (bytes > opts.maxBytes)
         findings.push(finding('too-large', `${(bytes / 1024 / 1024).toFixed(1)} MB uncompressed; the limit is ${opts.maxBytes / 1024 / 1024} MB per sitemap`));
