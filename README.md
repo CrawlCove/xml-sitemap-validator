@@ -31,7 +31,7 @@ https://crawlcove.github.io/seo-test-site/sitemap.xml
 npx github:CrawlCove/xml-sitemap-validator https://example.com
 
 # global command, from the release tarball:
-npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.0.tar.gz
+npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.1.tar.gz
 sitemap-validator --version
 ```
 

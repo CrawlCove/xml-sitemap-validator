@@ -4,6 +4,7 @@
  */
 import { gunzipSync } from 'node:zlib';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
+import { withScheme } from './address.js';
 import { fetchFollowing } from './follow.js';
 export const DEFAULT_OPTIONS = {
     maxUrls: 50_000,
@@ -263,7 +264,7 @@ export function totalUrls(report) {
  * Returns the input unchanged when it already looks like a sitemap file.
  */
 export async function discoverSitemaps(input, opts = DEFAULT_OPTIONS) {
-    const u = safeUrl(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+    const u = safeUrl(withScheme(input));
     if (!u)
         return [input];
     if (/\.(xml|gz|txt)$/i.test(u.pathname) || u.pathname.includes('sitemap'))

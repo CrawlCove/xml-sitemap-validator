@@ -4,6 +4,7 @@
  */
 import { gunzipSync } from 'node:zlib'
 import { XMLParser, XMLValidator } from 'fast-xml-parser'
+import { withScheme } from './address.js'
 import { fetchFollowing } from './follow.js'
 
 export type Severity = 'error' | 'warning'
@@ -336,7 +337,7 @@ export function totalUrls(report: SitemapReport): number {
  * Returns the input unchanged when it already looks like a sitemap file.
  */
 export async function discoverSitemaps(input: string, opts: ValidateOptions = DEFAULT_OPTIONS): Promise<string[]> {
-  const u = safeUrl(/^https?:\/\//i.test(input) ? input : `https://${input}`)
+  const u = safeUrl(withScheme(input))
   if (!u) return [input]
   if (/\.(xml|gz|txt)$/i.test(u.pathname) || u.pathname.includes('sitemap')) return [u.toString()]
   const robots = await fetchSitemapText(`${u.origin}/robots.txt`, opts)

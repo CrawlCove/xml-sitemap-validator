@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 (2026-12-25)
+
+- `localhost:3000` and private addresses without a scheme are tried over http.
+  They were tried over https, which a development server rarely has.
+- An address in quotes or <angle brackets>, or with a slip in `https://`, is read.
+
 ## 1.1.0 (2026-12-25)
 
 - Reads text sitemaps (one URL per line), which Google accepts. They were
