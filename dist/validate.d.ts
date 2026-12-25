@@ -56,7 +56,7 @@ export declare function decodeBody(body: Buffer): {
     gzipped: boolean;
 };
 /** Validate sitemap XML text that has already been fetched. Pure. */
-export declare function validateXml(url: string, text: string, opts?: ValidateOptions): Omit<SitemapReport, 'children' | 'gzipped'>;
+export declare function validateXml(url: string, sent: string, opts?: ValidateOptions): Omit<SitemapReport, 'children' | 'gzipped'>;
 /** Fetch and validate `url`; for a sitemap index, also fetch and validate up to `maxSitemaps` children. */
 export declare function validateSitemap(url: string, opts?: ValidateOptions, depth?: number): Promise<SitemapReport>;
 /** Every finding in a report tree, with the sitemap URL each came from. */

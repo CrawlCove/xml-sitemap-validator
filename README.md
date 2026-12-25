@@ -31,7 +31,7 @@ https://crawlcove.github.io/seo-test-site/sitemap.xml
 npx github:CrawlCove/xml-sitemap-validator https://example.com
 
 # global command, from the release tarball:
-npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.0.2.tar.gz
+npm install -g https://github.com/CrawlCove/xml-sitemap-validator/archive/refs/tags/v1.1.0.tar.gz
 sitemap-validator --version
 ```
 
@@ -78,7 +78,7 @@ Exit codes: `0` clean (or only warnings with the default `--fail-on error`), `1`
 |---|---|---|---|
 | `not-found` / `fetch-error` | error | The sitemap URL you submit in Search Console has to return 200. | Check the URL, the server, and any bot-blocking on the host. |
 | `not-xml` | error | The response is HTML (an error page, a login wall, a WAF challenge) or malformed XML, usually because of an unescaped `&` in a URL. | Serve real XML; escape `&` as `&amp;` in every `<loc>`. |
-| `wrong-root` | error | Only `<urlset>` and `<sitemapindex>` are sitemaps. RSS/Atom feeds are accepted by Google but are a different format. | Generate a proper sitemap. |
+| `wrong-root` | error | Only `<urlset>` and `<sitemapindex>` are sitemaps (a text file with one URL per line is read too). RSS/Atom feeds are accepted by Google but are a different format. | Generate a proper sitemap. |
 | `missing-namespace` | warning | Without `xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"` some validators reject the file. | Add the namespace to the root element. |
 | `empty` | warning | An empty sitemap is a wasted crawl and often a broken generator. | Fix the generator or remove the sitemap from the index. |
 | `too-many-urls` / `too-large` | error | 50,000 URLs and 50 MB (uncompressed) per file are hard limits. | Split into several sitemaps under a sitemap index. |
