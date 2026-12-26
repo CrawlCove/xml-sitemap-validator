@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2026-12-26)
+
+- Numeric entities are read. ASP.NET sites write the plus sign in a date as `&#x2B;`, and every
+  such `lastmod` was reported as invalid. An address with `&#038;` was asked for as it stood.
+
 ## 1.1.1 (2026-12-25)
 
 - `localhost:3000` and private addresses without a scheme are tried over http.
