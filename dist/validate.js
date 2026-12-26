@@ -69,6 +69,8 @@ const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: '@_',
     parseTagValue: false,
+    // Without this &#x2B; and &#038; stay as they are; ASP.NET and WordPress write them.
+    htmlEntities: true,
     trimValues: true,
     cdataPropName: false,
     isArray: (name) => name === 'url' || name === 'sitemap'

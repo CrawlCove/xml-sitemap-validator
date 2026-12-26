@@ -171,3 +171,12 @@ describe('a host that closes the connection after a large redirect', () => {
     }
   })
 })
+
+describe('numeric entities', () => {
+  it('are read in dates and addresses', () => {
+    const xml = '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://a.test/?a=1&#038;b=2</loc><lastmod>2026-09-01T10:00:00&#x2B;00:00</lastmod></url></urlset>'
+    const r = validateXml('https://a.test/sitemap.xml', xml)
+    expect(r.findings).toEqual([])
+    expect(r.entries[0]).toMatchObject({ loc: 'https://a.test/?a=1&b=2', lastmod: '2026-09-01T10:00:00+00:00' })
+  })
+})
