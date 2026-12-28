@@ -7,6 +7,13 @@ import { XMLParser, XMLValidator } from 'fast-xml-parser'
 import { withScheme } from './address.js'
 import { fetchFollowing } from './follow.js'
 
+/**
+ * Node's fetch sends `accept-language: *` when nothing is set, and some sites
+ * cannot read it: rhs.org.uk answered 404 on every page, mozilla.org a redirect.
+ * Search engines send no such header. fetch cannot leave it out, but it can be empty.
+ */
+const NO_LANGUAGE = ''
+
 export type Severity = 'error' | 'warning'
 
 export type FindingCode =
@@ -126,7 +133,7 @@ export async function fetchSitemapText(url: string, opts: ValidateOptions): Prom
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
   try {
-    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
+    const { res, finalUrl } = await fetchFollowing(doFetch, url, { headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE, accept: 'application/xml,text/xml,*/*' }, signal: controller.signal })
     const body = Buffer.from(await res.arrayBuffer())
     return { status: res.status, finalUrl, body, contentType: res.headers.get('content-type'), fetchError: null }
   } catch (err) {
@@ -311,7 +318,7 @@ export async function validateSitemap(url: string, opts: ValidateOptions = DEFAU
         const timer = setTimeout(() => controller.abort(), opts.timeoutMs)
         let res: Response
         try {
-          res = await doFetch(e.loc, { method: 'HEAD', headers: { 'user-agent': opts.userAgent }, signal: controller.signal, redirect: 'manual' })
+          res = await doFetch(e.loc, { method: 'HEAD', headers: { 'user-agent': opts.userAgent, 'accept-language': NO_LANGUAGE }, signal: controller.signal, redirect: 'manual' })
         } finally {
           clearTimeout(timer)
         }
