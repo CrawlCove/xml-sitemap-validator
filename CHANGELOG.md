@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 (2026-12-28)
+
+- No language is asked for. Node adds `accept-language: *` to every request, and some sites cannot read it:
+  rhs.org.uk answers that with 404 on every page.
+
 ## 1.1.2 (2026-12-26)
 
 - Numeric entities are read. ASP.NET sites write the plus sign in a date as `&#x2B;`, and every
